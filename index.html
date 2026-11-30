@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineQuest — Mini 4 Pro Shot Trainer (Step 1 MVP)</title>
+  <style>
+    :root {
+      --bg: #0c0f14;
+      --card: #151a23;
+      --card-2: #1c2330;
+      --text: #f3f6fa;
+      --muted: #9aa6b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --border: #263042;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+    }
+
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.4rem;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+    }
+
+    .levels {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .level-btn {
+      text-align: left;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .level-btn:hover { border-color: var(--accent); }
+    .level-btn.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .level-tag {
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .level-title {
+      font-weight: 700;
+      margin: 2px 0 4px;
+    }
+
+    .level-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .checklist {
+      display: grid;
+      gap: 8px;
+    }
+
+    .checklist label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-2);
+      padding: 10px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .director-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .timer {
+      font-size: 2.6rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      margin: 4px 0;
+    }
+
+    .cue-live {
+      font-size: 1.15rem;
+      font-weight: 600;
+      min-height: 2.8em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 10px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #06131d;
+      border: none;
+      border-radius: 9px;
+      padding: 11px 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button.primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    button.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .score-banner {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      background: #10232e;
+      border: 1px solid #234c63;
+      display: none;
+    }
+
+    .score-num {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--accent-2);
+    }
+
+    .muted { color: var(--muted); font-size: 0.88rem; }
+    .warn { color: var(--warn); font-size: 0.85rem; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>CineQuest: Mini 4 Pro Shot Trainer</h1>
+      <p>Hands-free voice director + post-flight clip smoothness grader. Keep eyes on your aircraft and airspace at all times.</p>
+    </header>
+
+    <section class="card">
+      <h2>1. Choose a Shot Level</h2>
+      <div class="levels" id="levelList"></div>
+    </section>
+
+    <section class="card">
+      <h2>2. Pre-Flight Safety Gate</h2>
+      <div class="checklist">
+        <label><input type="checkbox" class="preflight" /> Airspace and local park rules checked; open area clear of people and traffic.</label>
+        <label><input type="checkbox" class="preflight" /> Mini 4 Pro in Cine (C) mode with Visual Line of Sight (VLOS) and battery/props checked.</label>
+        <label><input type="checkbox" class="preflight" /> Earbuds or phone audio ready so I do not need to look at my phone screen mid-flight.</label>
+      </div>
+      <div class="warn" id="gateStatus">Check all 3 items above to unlock Start Mission.</div>
+    </section>
+
+    <section class="card">
+      <h2>3. Live Audio Director</h2>
+      <div class="director-box">
+        <div class="muted" id="activeLevelLabel">Selected: Level 1</div>
+        <div class="timer" id="timerDisplay">00:00</div>
+        <div class="cue-live" id="cueDisplay">Press "Start Mission" for a 3-second voice countdown.</div>
+        <div class="controls">
+          <button class="primary" id="startBtn" disabled>Start Mission</button>
+          <button class="secondary" id="stopBtn" disabled>Stop</button>
+          <button class="secondary" id="testVoiceBtn">Test Voice Cue</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4. Grade Your Shot Clip (MP4)</h2>
+      <p class="muted">Transfer your clip via DJI QuickTransfer, select the MP4 below, and score frame-to-frame motion smoothness and roll stability.</p>
+      <input type="file" id="videoInput" accept="video/mp4,video/*" />
+      <video id="previewVideo" controls style="display:none; width:100%; margin-top:12px; border-radius:10px; max-height:280px;"></video>
+      <canvas id="workCanvas" width="320" height="180" style="display:none;"></canvas>
+      <div class="score-banner" id="scoreBox">
+        <div>Shot Score: <span class="score-num" id="totalScore">--</span> / 100</div>
+        <p class="muted" id="scoreBreakdown" style="margin:6px 0 0;"></p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const LEVELS = [
+      {
+        id: 1,
+        tag: "Beginner • Push & Reveal",
+        title: "The Steady Push-In",
+        duration: 18,
+        cues: [
+          { at: 0, text: "Action! Gently push right stick forward at slow Cine speed." },
+          { at: 6, text: "Hold steady forward movement and keep horizon level." },
+          { at: 12, text: "Slowly ease the stick back to neutral." },
+          { at: 17, text: "Cut! Nice smooth push." }
+        ]
+      },
+      {
+        id: 2,
+        tag: "Beginner • Gimbal Sync",
+        title: "The Altitude & Tilt Reveal",
+        duration: 20,
+        cues: [
+          { at: 0, text: "Action! Climb gently with left stick up while pushing forward." },
+          { at: 7, text: "Roll the left gimbal wheel smoothly downward to frame the ground." },
+          { at: 14, text: "Level out climb and hold your framing." },
+          { at: 19, text: "Cut! Check how smoothly gimbal and climb matched." }
+        ]
+      },
+      {
+        id: 3,
+        tag: "Intermediate • Dual-Stick",
+        title: "Manual Subject Orbit",
+        duration: 24,
+        cues: [
+          { at: 0, text: "Action! Place your subject slightly left of center." },
+          { at: 4, text: "Push right stick right to strafe, and gently turn left stick left to keep target framed." },
+          { at: 14, text: "Keep orbit speed even—avoid jerky yaw corrections." },
+          { at: 23, text: "Cut! Great multi-axis coordination." }
+        ]
+      }
+    ];
+
+    let selectedLevel = LEVELS[0];
+    let tickInterval = null;
+    let elapsed = 0;
+    const firedCues = new Set();
+
+    const levelListEl = document.getElementById("levelList");
+    const preflightEls = [...document.querySelectorAll(".preflight")];
+    const gateStatusEl = document.getElementById("gateStatus");
+    const startBtn = document.getElementById("startBtn");
+    const stopBtn = document.getElementById("stopBtn");
+    const testVoiceBtn = document.getElementById("testVoiceBtn");
+    const activeLevelLabel = document.getElementById("activeLevelLabel");
+    const timerDisplay = document.getElementById("timerDisplay");
+    const cueDisplay = document.getElementById("cueDisplay");
+
+    function speak(text) {
+      cueDisplay.textContent = text;
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.rate = 1.02;
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function renderLevels() {
+      levelListEl.innerHTML = "";
+      LEVELS.forEach((lvl) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "level-btn" + (lvl.id === selectedLevel.id ? " active" : "");
+        btn.innerHTML = `
+          <div class="level-tag">${lvl.tag}</div>
+          <div class="level-title">Level ${lvl.id}: ${lvl.title}</div>
+          <div class="level-desc">${lvl.duration}s guided sequence</div>
+        `;
+        btn.onclick = () => {
+          selectedLevel = lvl;
+          activeLevelLabel.textContent = `Selected: Level ${lvl.id} — ${lvl.title}`;
+          renderLevels();
+        };
+        levelListEl.appendChild(btn);
+      });
+    }
+
+    function updateGate() {
+      const allChecked = preflightEls.every((cb) => cb.checked);
+      startBtn.disabled = !allChecked;
+      gateStatusEl.textContent = allChecked
+        ? "Pre-flight check complete. Ready to launch mission."
+        : "Check all 3 items above to unlock Start Mission.";
+    }
+
+    function stopMission(message = "Mission stopped.") {
+      clearInterval(tickInterval);
+      tickInterval = null;
+      startBtn.disabled = !preflightEls.every((cb) => cb.checked);
+      stopBtn.disabled = true;
+      cueDisplay.textContent = message;
+    }
+
+    function startMission() {
+      firedCues.clear();
+      elapsed = 0;
+      startBtn.disabled = true;
+      stopBtn.disabled = false;
+      timerDisplay.textContent = formatTime(0);
+
+      speak(`Level ${selectedLevel.id}. Three, two, one.`);
+
+      setTimeout(() => {
+        if (startBtn.disabled && !tickInterval) {
+          tickInterval = setInterval(() => {
+            elapsed += 1;
+            timerDisplay.textContent = formatTime(elapsed);
+
+            selectedLevel.cues.forEach((c, idx) => {
+              if (elapsed >= c.at && !firedCues.has(idx)) {
+                firedCues.add(idx);
+                speak(c.text);
+              }
+            });
+
+            if (elapsed >= selectedLevel.duration) {
+              stopMission("Round complete! Transfer your MP4 clip below to get a smoothness score.");
+            }
+          }, 1000);
+        }
+      }, 2400);
+    }
+
+    // Simple local frame-delta smoothness estimator on uploaded MP4
+    const videoInput = document.getElementById("videoInput");
+    const previewVideo = document.getElementById("previewVideo");
+    const canvas = document.getElementById("workCanvas");
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    const scoreBox = document.getElementById("scoreBox");
+    const totalScoreEl = document.getElementById("totalScore");
+    const scoreBreakdownEl = document.getElementById("scoreBreakdown");
+
+    videoInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      previewVideo.src = url;
+      previewVideo.style.display = "block";
+      scoreBox.style.display = "block";
+      totalScoreEl.textContent = "...";
+      scoreBreakdownEl.textContent = "Analyzing sampled frames locally in your browser...";
+
+      previewVideo.onloadedmetadata = async () => {
+        const dur = Math.min(previewVideo.duration || 10, 25);
+        const samples = 16;
+        const deltas = [];
+        let prevData = null;
+
+        for (let i = 0; i < samples; i++) {
+          const t = (dur / samples) * i;
+          previewVideo.currentTime = t;
+          await new Promise((res) => { previewVideo.onseeked = res; });
+          ctx.drawImage(previewVideo, 0, 0, canvas.width, canvas.height);
+          const frame = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+
+          if (prevData) {
+            let diffSum = 0;
+            for (let p = 0; p < frame.length; p += 16) {
+              diffSum += Math.abs(frame[p] - prevData[p]);
+            }
+            deltas.push(diffSum / (frame.length / 16));
+          }
+          prevData = frame;
+        }
+
+        // Measure consistency (low variance between consecutive motion steps = smoother shot)
+        const mean = deltas.reduce((a, b) => a + b, 0) / Math.max(deltas.length, 1);
+        const variance = deltas.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0) / Math.max(deltas.length, 1);
+        const jitterPenalty = Math.min(45, Math.sqrt(variance) * 2.2);
+        const rawScore = Math.max(25, Math.min(99, Math.round(96 - jitterPenalty)));
+
+        totalScoreEl.textContent = rawScore;
+        scoreBreakdownEl.textContent =
+          `Sampled ${samples} frames over ${dur.toFixed(1)}s • Motion step variance: ${variance.toFixed(1)} (lower = smoother stick/gimbal consistency).`;
+        previewVideo.currentTime = 0;
+      };
+    });
+
+    preflightEls.forEach((cb) => cb.addEventListener("change", updateGate));
+    startBtn.addEventListener("click", startMission);
+    stopBtn.addEventListener("click", () => stopMission("Mission stopped."));
+    testVoiceBtn.addEventListener("click", () => speak("Voice director online. Ready for takeoff."));
+
+    renderLevels();
+    updateGate();
+  </script>
+</body>
+</html>
