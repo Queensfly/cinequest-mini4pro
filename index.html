@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CineQuest — Mini 4 Pro Shot Trainer (Step 1 MVP)</title>
+  <title>CineQuest — Mini 4 Pro Shot Trainer</title>
   <style>
     :root {
       --bg: #0c0f14;
@@ -225,7 +225,7 @@
     <section class="card">
       <h2>3. Live Audio Director</h2>
       <div class="director-box">
-        <div class="muted" id="activeLevelLabel">Selected: Level 1</div>
+        <div class="muted" id="activeLevelLabel">Selected: Level 1 — The Steady Push-In</div>
         <div class="timer" id="timerDisplay">00:00</div>
         <div class="cue-live" id="cueDisplay">Press "Start Mission" for a 3-second voice countdown.</div>
         <div class="controls">
@@ -250,128 +250,7 @@
   </div>
 
   <script>
-     = [const LEVELS = [
-  {
-    id: 1,
-    tag: "Beginner • Push & Reveal",
-    title: "The Steady Push-In",
-    duration: 18,
-    cues: [
-      { at: 0, text: "Action! Gently push right stick forward at slow Cine speed." },
-      { at: 6, text: "Hold steady forward movement and keep horizon level." },
-      { at: 12, text: "Slowly ease the stick back to neutral." },
-      { at: 17, text: "Cut! Nice smooth push." }
-    ]
-  },
-  {
-    id: 2,
-    tag: "Beginner • Gimbal Sync",
-    title: "The Altitude & Tilt Reveal",
-    duration: 20,
-    cues: [
-      { at: 0, text: "Action! Climb gently with left stick up while pushing forward." },
-      { at: 7, text: "Roll the left gimbal wheel smoothly downward to frame the ground." },
-      { at: 14, text: "Level out climb and hold your framing." },
-      { at: 19, text: "Cut! Check how smoothly gimbal and climb matched." }
-    ]
-  },
-  {
-    id: 3,
-    tag: "Intermediate • Dual-Stick",
-    title: "Manual Subject Orbit",
-    duration: 24,
-    cues: [
-      { at: 0, text: "Action! Place your subject slightly left of center." },
-      { at: 4, text: "Push right stick right to strafe, and gently turn left stick left to keep target framed." },
-      { at: 14, text: "Keep orbit speed even—avoid jerky yaw corrections." },
-      { at: 23, text: "Cut! Great multi-axis coordination." }
-    ]
-  },
-  {
-    id: 4,
-    tag: "Intermediate • Depth & Speed",
-    title: "The Low Parallax Slide",
-    duration: 22,
-    cues: [
-      { at: 0, text: "Action! Stay low in a clear open area with a foreground object in view." },
-      { at: 5, text: "Slide right smoothly using the right stick while keeping the camera angled at the subject." },
-      { at: 14, text: "Maintain slow speed so foreground and background separate cleanly." },
-      { at: 21, text: "Cut! Check your foreground depth parallax." }
-    ]
-  },
-  {
-    id: 5,
-    tag: "Intermediate • Pull-Back",
-    title: "The Rising Dronie",
-    duration: 22,
-    cues: [
-      { at: 0, text: "Action! Pull the right stick back gently while climbing with the left stick." },
-      { at: 7, text: "Slowly tilt the gimbal down so your subject stays in frame." },
-      { at: 15, text: "Ease both sticks toward neutral together." },
-      { at: 21, text: "Cut! Smooth pull-back reveal complete." }
-    ]
-  },
-  {
-    id: 6,
-    tag: "Intermediate • Rotation",
-    title: "Smooth Yaw Pan",
-    duration: 20,
-    cues: [
-      { at: 0, text: "Action! Apply a light, steady yaw turn on the left stick." },
-      { at: 6, text: "Keep rotational speed constant without snapping the stick." },
-      { at: 13, text: "Ease back to center gently so the pan does not jerk to a halt." },
-      { at: 19, text: "Cut! Clean rotational finish." }
-    ]
-  },
-  {
-    id: 7,
-    tag: "Intermediate • Vertical Axis",
-    title: "The Vertical Crane Shot",
-    duration: 22,
-    cues: [
-      { at: 0, text: "Action! Push the left stick up for a steady vertical climb." },
-      { at: 6, text: "Roll the gimbal wheel smoothly to transition your view." },
-      { at: 15, text: "Hold height briefly at the top of your crane move." },
-      { at: 21, text: "Cut! Solid vertical framing." }
-    ]
-  },
-  {
-    id: 8,
-    tag: "Advanced • Reverse Shot",
-    title: "The Reverse Reveal",
-    duration: 24,
-    cues: [
-      { at: 0, text: "Action! Confirm your rear sensors and flight path are completely clear." },
-      { at: 4, text: "Fly slowly backward while keeping your main subject centered." },
-      { at: 15, text: "Keep speed steady—you can reverse this clip later in editing." },
-      { at: 23, text: "Cut! Safe reverse pass finished." }
-    ]
-  },
-  {
-    id: 9,
-    tag: "Advanced • 3-Axis Spiral",
-    title: "Spiral Ascent",
-    duration: 26,
-    cues: [
-      { at: 0, text: "Action! Begin a gentle climb on the left stick and strafe right on the right stick." },
-      { at: 6, text: "Counter-yaw left smoothly to keep your target locked in the frame." },
-      { at: 16, text: "Balance climb, orbit speed, and gimbal tilt together." },
-      { at: 25, text: "Cut! High-skill spiral completed." }
-    ]
-  },
-  {
-    id: 10,
-    tag: "Advanced • Combo Master",
-    title: "The One-Take Combo Sequence",
-    duration: 30,
-    cues: [
-      { at: 0, text: "Action! Push forward smoothly toward your subject." },
-      { at: 8, text: "Transition into a steady orbit while counter-yawing to hold framing." },
-      { at: 18, text: "Climb gently and tilt the gimbal for a dramatic finish." },
-      { at: 29, text: "Cut! Full one-take sequence complete." }
-    ]
-  }
-];
+    const LEVELS = [
       {
         id: 1,
         tag: "Beginner • Push & Reveal",
@@ -406,6 +285,90 @@
           { at: 4, text: "Push right stick right to strafe, and gently turn left stick left to keep target framed." },
           { at: 14, text: "Keep orbit speed even—avoid jerky yaw corrections." },
           { at: 23, text: "Cut! Great multi-axis coordination." }
+        ]
+      },
+      {
+        id: 4,
+        tag: "Intermediate • Depth & Speed",
+        title: "The Low Parallax Slide",
+        duration: 22,
+        cues: [
+          { at: 0, text: "Action! Stay low in a clear open area with a foreground object in view." },
+          { at: 5, text: "Slide right smoothly using the right stick while keeping the camera angled at the subject." },
+          { at: 14, text: "Maintain slow speed so foreground and background separate cleanly." },
+          { at: 21, text: "Cut! Check your foreground depth parallax." }
+        ]
+      },
+      {
+        id: 5,
+        tag: "Intermediate • Pull-Back",
+        title: "The Rising Dronie",
+        duration: 22,
+        cues: [
+          { at: 0, text: "Action! Pull the right stick back gently while climbing with the left stick." },
+          { at: 7, text: "Slowly tilt the gimbal down so your subject stays in frame." },
+          { at: 15, text: "Ease both sticks toward neutral together." },
+          { at: 21, text: "Cut! Smooth pull-back reveal complete." }
+        ]
+      },
+      {
+        id: 6,
+        tag: "Intermediate • Rotation",
+        title: "Smooth Yaw Pan",
+        duration: 20,
+        cues: [
+          { at: 0, text: "Action! Apply a light, steady yaw turn on the left stick." },
+          { at: 6, text: "Keep rotational speed constant without snapping the stick." },
+          { at: 13, text: "Ease back to center gently so the pan does not jerk to a halt." },
+          { at: 19, text: "Cut! Clean rotational finish." }
+        ]
+      },
+      {
+        id: 7,
+        tag: "Intermediate • Vertical Axis",
+        title: "The Vertical Crane Shot",
+        duration: 22,
+        cues: [
+          { at: 0, text: "Action! Push the left stick up for a steady vertical climb." },
+          { at: 6, text: "Roll the gimbal wheel smoothly to transition your view." },
+          { at: 15, text: "Hold height briefly at the top of your crane move." },
+          { at: 21, text: "Cut! Solid vertical framing." }
+        ]
+      },
+      {
+        id: 8,
+        tag: "Advanced • Reverse Shot",
+        title: "The Reverse Reveal",
+        duration: 24,
+        cues: [
+          { at: 0, text: "Action! Confirm your rear sensors and flight path are completely clear." },
+          { at: 4, text: "Fly slowly backward while keeping your main subject centered." },
+          { at: 15, text: "Keep speed steady—you can reverse this clip later in editing." },
+          { at: 23, text: "Cut! Safe reverse pass finished." }
+        ]
+      },
+      {
+        id: 9,
+        tag: "Advanced • 3-Axis Spiral",
+        title: "Spiral Ascent",
+        duration: 26,
+        cues: [
+          { at: 0, text: "Action! Begin a gentle climb on the left stick and strafe right on the right stick." },
+          { at: 6, text: "Counter-yaw left smoothly to keep your target locked in the frame." },
+          { at: 16, text: "Balance climb, orbit speed, and gimbal tilt together." },
+          { at: 25, text: "Cut! High-skill spiral completed." }
+        ]
+      },
+      {
+        id: 10,
+        tag: "Advanced • Combo Master",
+        title: "The One-Take Combo Sequence",
+        duration: 30,
+        cues: [
+          { at: 0, text: "Action! Push forward smoothly toward your subject." },
+          { at: 8, text: "Transition into a steady orbit while counter-yawing to hold framing." },
+          { at: 18, text: "Climb gently and tilt the gimbal for a dramatic finish." },
+          { at: 29, text: "Cut! Full one-take sequence complete." }
         ]
       }
     ];
@@ -507,7 +470,6 @@
       }, 2400);
     }
 
-    // Simple local frame-delta smoothness estimator on uploaded MP4
     const videoInput = document.getElementById("videoInput");
     const previewVideo = document.getElementById("previewVideo");
     const canvas = document.getElementById("workCanvas");
@@ -549,7 +511,6 @@
           prevData = frame;
         }
 
-        // Measure consistency (low variance between consecutive motion steps = smoother shot)
         const mean = deltas.reduce((a, b) => a + b, 0) / Math.max(deltas.length, 1);
         const variance = deltas.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0) / Math.max(deltas.length, 1);
         const jitterPenalty = Math.min(45, Math.sqrt(variance) * 2.2);
@@ -572,3 +533,4 @@
   </script>
 </body>
 </html>
+  
