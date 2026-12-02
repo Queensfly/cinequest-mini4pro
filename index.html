@@ -477,51 +477,17 @@
     const scoreBox = document.getElementById("scoreBox");
     const totalScoreEl = document.getElementById("totalScore");
     const scoreBreakdownEl = document.getElementById("scoreBreakdown");
+preflightEls.forEach((cb) => cb.addEventListener("change", updateGate));
+    startBtn.addEventListener("click", startMission);
+    stopBtn.addEventListener("click", () => stopMission("Mission stopped."));
+    testVoiceBtn.addEventListener("click", () => speak("Voice director online. Ready for takeoff."));
 
-    videoInput.addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const url = URL.createObjectURL(file);
-      previewVideo.src = url;
-      previewVideo.style.display = "block";
-      scoreBox.style.display = "block";
-      totalScoreEl.textContent = "...";
-      scoreBreakdownEl.textContent = "Analyzing sampled frames locally in your browser...";
-
-      previewVideo.onloadedmetadata = async () => {
-        const dur = Math.min(previewVideo.duration || 10, 25);
-        const samples = 16;
-        const deltas = [];
-        let prevData = null;
-
-        for (let i = 0; i < samples; i++) {
-          const t = (dur / samples) * i;
-          previewVideo.currentTime = t;
-          await new Promise((res) => { previewVideo.onseeked = res; });
-          ctx.drawImage(previewVideo, 0, 0, canvas.width, canvas.height);
-          const frame = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-
-          if (prevData) {
-            let diffSum = 0;
-            for (let p = 0; p < frame.length; p += 16) {
-              diffSum += Math.abs(frame[p] - prevData[p]);
-            }
-            deltas.push(diffSum / (frame.length / 16));
-          }
-          prevData = frame;
-        }
-
-        const mean = deltas.reduce((a, b) => a + b, 0) / Math.max(deltas.length, 1);
-        const variance = deltas.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0) / Math.max(deltas.length, 1);
-        const jitterPenalty = Math.min(45, Math.sqrt(variance) * 2.2);
-        const rawScore = Math.max(25, Math.min(99, Math.round(96 - jitterPenalty)));
-
-        totalScoreEl.textContent = rawScore;
-        scoreBreakdownEl.textContent =
-          `Sampled ${samples} frames over ${dur.toFixed(1)}s • Motion step variance: ${variance.toFixed(1)} (lower = smoother stick/gimbal consistency).`;
-        previewVideo.currentTime = 0;
-      };
-    });
+    renderLevels();
+    updateGate();
+  </script>
+</body>
+</html>
+    
 
     preflightEls.forEach((cb) => cb.addEventListener("change", updateGate));
     startBtn.addEventListener("click", startMission);
